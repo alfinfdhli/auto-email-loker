@@ -1,89 +1,59 @@
-```markdown
-# Auto E-Mail Loker
-### AI-Powered Job Application Assistant for Legal Professionals
+Auto E-Mail Loker · Phase 3
+Aplikasi Google Apps Script untuk mengubah informasi lowongan menjadi draf email, membuat surat lamaran PDF, dan mengelola antrean lamaran di Google Sheets. Setiap pengguna menjalankan salinan pribadi dengan akun Google miliknya.
+Cara kerja
+1. Tempel teks, unggah screenshot, atau tempel URL posting Instagram publik. Untuk LinkedIn, sertakan teks atau screenshot.
+2. Gemini membaca sumber dan menyusun draf berdasarkan profil yang dikonfigurasi. Periksa perusahaan, posisi, penerima, CC, dan berkas.
+3. Saat antrean aktif, draf dijadwalkan masuk Sheet setelah 10 detik. Edit menghentikan hitungan dan memakai kembali hasil analisis. Batalkan membatalkan draf yang masih menunggu. Jika tab tertidur, pemicu per menit dapat menyelesaikan penyimpanan lebih lambat.
+4. Lamaran dengan penerima yang meragukan masuk peninjauan. Aplikasi dapat mencatat email dan tautan karier secara bersamaan. Pengguna membuka dan mengisi formulir sendiri.
+5. Pengiriman lewat Gmail berjalan melalui menu kirim atau pemicu terjadwal yang dipasang pemilik. Baris dengan status kosong masuk antrean pengiriman.
+Instalasi pribadi
+1. Buat spreadsheet privat dengan tab Email Queue. Salin satu baris di bawah ini ke A1. Gunakan tab khusus karena aplikasi membaca dan menulis berdasarkan urutan kolom.
+   Perusahaan	Penerima	Posisi	Subjek	Pesan	Status	Ijazah	Transkrip	PKPA/UPA	CV	ID Lampiran Tambahan	Kategori	CC	Link GForm	Mode GForm & Catatan AI	ID Surat Lamaran PDF
+   Aplikasi menambahkan kolom ID untuk melacak draf. Tab lama bernama RAW-lOKER EMAIL juga didukung.
+2. Buka Extensions → Apps Script, gunakan runtime V8, lalu salin Code.Gs dan Phase3.Gs ke file skrip bernama Code dan Phase3. Buat file HTML Index dari Index.html. File EmailTemplate.html disediakan untuk kompatibilitas dengan versi lama. Pengiriman saat ini membentuk isi HTML di backend.
+3. Di Project Settings → Script Properties, masukkan properti yang diperlukan satu per satu. Nama properti tersedia di templat kosong. Simpan nilai asli di proyek privat. Batasi akses editor karena editor bisa membaca properti skrip.
+4. Pilih Deploy → New deployment → Web app. Jalankan sebagai pemilik dan batasi akses ke Only myself / Hanya saya. Aplikasi mempunyai akses ke Gmail, Sheets dan Drive milik pemilik.
+5. Uji dengan data fiktif di Sheet terpisah dan tanpa pemicu pengiriman. Pilih Tidak Perlu untuk PDF bila templat belum siap. Gunakan alamat berdomain example.test untuk simulasi. Periksa hasil dan kosongkan data uji sebelum mengaktifkan pengiriman nyata.
+Script Properties
+Nama	Nilai yang diperlukan
+CANDIDATE_NAME	Nama untuk profil, tanda tangan email, dan nama file PDF. Wajib.
+CANDIDATE_SUMMARY	Ringkasan faktual pendidikan, pengalaman, keterampilan dan batas kompetensi. Wajib. Contoh fiktif — “Lulusan administrasi. Pernah mengarsipkan dokumen dan menyusun laporan bulanan saat magang.”
+GEMINI_KEYS	Satu hingga tiga kunci Gemini, dipisahkan koma. Wajib untuk analisis.
+GEMINI_MODEL	ID model yang mendukung gambar dan respons JSON, sesuai akses akun.
+SPREADSHEET_ID	ID spreadsheet antrean. Isi agar web app dan pemicu memakai Sheet yang sama.
+ID_CV	ID file Drive untuk CV utama. Wajib saat CV dipilih.
+CANDIDATE_EMAIL, CANDIDATE_PHONE, CANDIDATE_LINKEDIN	Kontak opsional untuk tanda tangan.
+ID_TEMPLATE_DOCS, COVER_LETTER_FOLDER_ID	ID templat Google Docs dan folder privat untuk surat PDF. Siapkan keduanya bila memakai pilihan PDF bawaan.
+FOLDER_TAMBAHAN_ID	Folder Drive privat untuk unggahan tambahan dan pintasan Drive.
+ID_IJAZAH, ID_TRANSKRIP, ID_PKPA_UPA	ID dokumen saat lampiran terkait dipilih.
+CV_HISTORY_FOLDER_ID	Folder khusus untuk menghitung versi CV di dasbor.
+APIFY_TOKEN	Token opsional untuk actor apify/instagram-post-scraper. Biaya mengikuti penggunaan dan tarif akun.
+INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_ACCOUNT_ID, INSTAGRAM_API_VERSION	Opsional untuk membaca media akun Instagram terhubung saat Apify tidak dikonfigurasi.
+COVER_LETTER_RETENTION_MODE	Kosongkan untuk menonaktifkan pembersihan. Nilai TRASH mengizinkan pemindahan surat lama ke sampah.
 
-A Google Apps Script-based web application designed to parse job postings, generate tailored application emails and PDF cover letters using AI, and automate email delivery workflows.
 
-## Overview & Target Audience
+Surat dan jadwal
+Di templat Google Docs, atur kop dan tanda tangan sendiri. Gunakan penanda berikut sesuai tata letak surat. Tulis setiap penanda dalam satu gaya teks.
+{{STATUS_PENEMPATAN}}
+{{TANGGAL}}
+{{PENERIMA}}
+{{NAMA_PERUSAHAAN}}
+{{ALAMAT_PERUSAHAAN}}
+{{LABEL_PERIHAL}}
+{{SALAM_PEMBUKA}}
+{{PARAGRAF_1}}
+{{PARAGRAF_2}}
+{{PARAGRAF_3}}
+{{PARAGRAF_4}}
+{{PARAGRAF_5}}
+{{SALAM_PENUTUP}}
+- Pengiriman — Untuk jadwal 10–11 WIB, pilih zona waktu Asia/Jakarta lalu buat pemicu harian untuk kirimEmailOtomatis pada rentang tersebut. Periksa semua baris siap kirim sebelum memasang pemicu.
+- Retensi — Gunakan folder khusus surat. Jalankan previewRetensiSuratLamaran_ dan periksa log. Jika hasilnya sesuai, atur mode TRASH dan jalankan pasangTriggerRetensiSuratLamaran_. Pemicu memeriksa surat yang berumur lebih dari tiga bulan serta melindungi file yang masih dirujuk antrean aktif.
+Privasi dan batasan
+Gemini menerima nama, ringkasan kandidat, teks dan gambar lowongan. Kontak tanda tangan ditambahkan setelah analisis. Hindari memasukkan data rahasia ke ringkasan. Apify menerima URL Instagram saat integrasi aktif. Ketersediaan caption dan gambar bergantung pada akses posting. Aplikasi memproses hingga empat gambar dan sebagian carousel hanya menyediakan sampul.
 
-This project is specifically tailored for **law graduates** who have completed the **Advocate Profession Special Education (PKPA)** and/or passed the **Advocate Profession Examination (UPA)**. 
-
-Because the system automates outbound professional communications to recruiters and law firms, users are expected to maintain high standards of quality, accuracy, and professional responsibility when reviewing AI-generated drafts before dispatch.
-
-## Key Features
-
-- **Multimodal Job Parsing:** Extracts key details (company name, HR email, CC, position, category, and requirements) from pasted job descriptions or uploaded/pasted screenshots (`Ctrl + V`).
-- **Automated Email & Cover Letter Drafting:** Generates tailored application email bodies and structured 5-paragraph cover letters (available in Indonesian and English) aligned with legal and operational experience.
-- **Custom HTML Email Templating:** Formats outbound emails using a dedicated, clean HTML email layout (`EmailTemplate.html`) for consistent rendering across desktop and mobile mail clients.
-- **Dynamic PDF Cover Letter Generator:** Populates a Google Docs template and exports it directly into a ready-to-attach PDF file stored in Google Drive.
-- **Google Forms Detection & Helper:** Automatically identifies job postings requiring Google Forms submissions, flags missing custom document requirements, and generates ready-to-copy form responses.
-- **Multi-Key API Rotation & Fallback:** Built-in Gemini API key rotation and model fallback mechanism to handle rate limits (`HTTP 429`) and transient server errors gracefully.
-- **Google Sheets Queue & Scheduled Dispatch:** Logs parsed job entries into an `Email Queue` spreadsheet with customizable attachment toggles (CV, Cover Letter PDF, Diploma, Transcript, PKPA/UPA Certificate, and custom extra files) for scheduled or manual Gmail dispatch.
-
-## Tech Stack
-
-- **Backend:** Google Apps Script (JavaScript)
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript, HTML5 Canvas, Web Audio API
-- **AI Engine:** Google Gemini API (`generateContent` with Structured JSON Output)
-- **Workspace Integrations:** Google Sheets, Google Docs, Google Drive, Gmail
-
-## Project Structure
-
-```text
-Auto-E-Mail-Loker/
-├── Code.gs             # Backend logic, Gemini API integration, PDF generator, and Gmail dispatcher
-├── Index.html          # Interactive Web App UI with clipboard image paste and real-time feedback
-├── EmailTemplate.html  # Responsive HTML email layout template for outbound applications
-└── README.md           # Project documentation
-
-```
-
-## Configuration
-
-Store all API keys, Google Drive file/folder IDs, and sensitive parameters inside **Google Apps Script Properties** (`Project Settings > Script Properties`) rather than hardcoding them in `Code.gs`.
-
-### Required Script Properties
-
-| Property Key | Description |
-| --- | --- |
-| `GEMINI_KEYS` | Comma-separated list of Google Gemini API keys for automatic rotation. |
-| `GEMINI_MODEL` | Primary Gemini model identifier (e.g., `gemini-2.0-flash`). |
-| `FOLDER_TAMBAHAN_ID` | Google Drive folder ID for storing generated cover letters and extra attachments. |
-| `ID_TEMPLATE_DOCS` | Google Docs template file ID containing `{{PLACEHOLDER}}` tags for cover letters. |
-| `ID_CV` | Google Drive file ID of your Curriculum Vitae (PDF). |
-| `ID_IJAZAH` | Google Drive file ID of your Bachelor of Laws (S.H.) diploma. |
-| `ID_TRANSKRIP` | Google Drive file ID of your academic transcript. |
-| `ID_PKPA_UPA` | Google Drive file ID of your PKPA & UPA certificates. |
-
-## Setup & Deployment
-
-1. **Create Apps Script Project:** Open [Google Apps Script](https://script.google.com/) (or open **Extensions > Apps Script** from your target Google Sheet) and create a new project.
-2. **Add Source Files:** Copy the contents of `Code.gs`, `Index.html`, and `EmailTemplate.html` into their respective files in the Apps Script editor.
-3. **Prepare Drive Assets:** Upload your application documents (CV, Diploma, Transcript, PKPA/UPA certificates) and create a Google Docs cover letter template in Google Drive.
-4. **Configure Script Properties:** Navigate to **Project Settings > Script Properties** and add all required keys listed in the Configuration table above.
-5. **Customize Candidate Profile:** Update the `PROFIL_PELAMAR` and `SYSTEM_INSTRUCTION` constants in `Code.gs` to reflect your personal credentials and contact details.
-6. **Authorize Permissions:** Run a test function in the editor to grant the required OAuth permissions for Gmail, Google Drive, Google Docs, Google Sheets, and external URL fetch requests.
-7. **Deploy as Web App:** Click **Deploy > New deployment**, select **Web app**, set access permissions appropriately (e.g., *Only myself*), and open the generated Web App URL.
-8. **Optional Automation Trigger:** Set up a time-driven trigger in Apps Script for `kirimEmailOtomatis` (e.g., daily between 10:00 AM – 11:00 AM) to automate queued email delivery.
-
-## Security Notes
-
-* **Never commit API keys or File IDs:** Always sanitize sensitive credentials before pushing code to a public repository.
-* **Protect Personal Information:** Keep personal phone numbers, email addresses, and private documents out of public source files.
-* **Restrict Web App Access:** Ensure the deployed Web App is restricted to your own Google account so unauthorized users cannot trigger emails or consume your API quota.
-
-## Disclaimer
-
-This tool is built to streamline and assist with job application workflows. AI-generated outputs may occasionally contain inaccuracies or formatting anomalies and **must be reviewed before sending**. Users bear full professional responsibility for verifying job postings, ensuring the accuracy of their legal credentials, and confirming recipient details prior to dispatching any application.
-
-## Status
-
-Active personal project under continuous development.
-
-## Author
-
-**Alfin Fadhli, S.H.**
-
-```
-
-```
+Draf otomatis memakai cache, file sementara di Drive dan pemicu Apps Script. Sheet menyimpan isi lamaran dan referensi lampiran. Gunakan folder privat dan tinjau hasil OCR sebelum mengaktifkan pemicu pengiriman.
+Pengujian lokal
+Dengan Node.js 20 atau lebih baru, jalankan perintah berikut dari direktori proyek.
+node tests/phase-2c.test.cjs
+Rangkaian tes mencakup Phase 2C dan Phase 3. Layanan Google, Gemini, dan Apify disimulasikan sehingga pengujian lokal tidak memerlukan kredensial atau mengirim email.
