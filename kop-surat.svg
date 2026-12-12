@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 302" role="img" aria-labelledby="title description">
+  <title id="title">Kementerian Pengangguran · Republik Alfin</title>
+  <desc id="description">Operasi mencari nafkah. Cap merah S.H. Belum Menyerah dan Arsiper, maskot map berkas.</desc>
+  <rect width="1120" height="302" fill="#20231d"/>
+  <rect x="3" y="74" width="872" height="176" fill="#f3eddb"/>
+  <g fill="#f3eddb" font-family="monospace" font-weight="bold">
+    <circle cx="45" cy="37" r="23" stroke="#f3eddb" stroke-width="1.5" fill="none"/>
+    <text x="36" y="47" font-family="Georgia, serif" font-size="32">§</text>
+    <text x="89" y="45" font-size="22" letter-spacing="2">KEMENTERIAN PENGANGGURAN</text>
+    <text x="1085" y="43" text-anchor="end" font-size="18" letter-spacing="2">REPUBLIK ALFIN · PHASE 3</text>
+  </g>
+  <g fill="#20231d">
+    <text x="36" y="120" font-family="monospace" font-size="15" letter-spacing="1.5">DIREKTORAT JENDERAL PERJUANGAN HIDUP</text>
+    <text x="32" y="194" font-family="Georgia, 'Times New Roman', serif" font-size="57" font-weight="bold" letter-spacing="-2">Operasi mencari <tspan fill="#b52624" font-style="italic">nafkah.</tspan></text>
+  </g>
+  <g transform="translate(738 161) rotate(-9)" font-family="monospace" text-anchor="middle" fill="#b52624" font-weight="bold">
+    <rect x="-104" y="-54" width="208" height="108" fill="none" stroke="#b52624" stroke-width="3"/>
+    <rect x="-99" y="-49" width="198" height="98" fill="none" stroke="#b52624"/>
+    <text y="-22" font-size="20" letter-spacing="3">S.H.</text>
+    <text y="5" font-size="20">BELUM MENYERAH</text>
+    <path d="M-84 16H84" stroke="#b52624"/>
+    <text y="36" font-size="13" letter-spacing="1">STEMPEL TIDAK RESMI</text>
+  </g>
+  <g transform="translate(888 68) scale(.89)"><g fill="none" stroke="#d6fa52" stroke-width="1" opacity=".4"><path d="M20 80H230M125 10V150"/><circle cx="125" cy="80" r="66"/><circle cx="125" cy="80" r="50" stroke-dasharray="4 7"/></g><g stroke="#111710" stroke-width="3" stroke-linejoin="round"><path fill="#d6fa52" d="M58 53H101L113 66H190V127H58Z"/><path fill="#fff5d8" d="M83 30H163V100H83Z"/><path fill="#d6fa52" d="M53 77H196L183 136H65Z"/><g class="eyes" fill="#111710" stroke="none"><circle cx="104" cy="97" r="5"/><circle cx="148" cy="97" r="5"/></g><path fill="none" d="M116 115Q125 108 134 115" stroke-linecap="round"/><path fill="none" stroke="#111710" d="M95 43H151M95 51H139M95 59H142"/></g></g>
+  <text x="999" y="229" text-anchor="middle" fill="#d6fa52" font-family="monospace" font-weight="bold" font-size="16" letter-spacing="2">ARSIPER™</text>
+  <rect x="3" y="253" width="1114" height="46" fill="#d6fa52"/>
+  <rect x="25" y="261" width="139" height="30" fill="#20231d"/>
+  <g font-family="monospace" font-weight="bold" font-size="17">
+    <text x="38" y="282" fill="#d6fa52">SIARAN PERS</text>
+    <text x="187" y="282" fill="#20231d">Lamaran dikirim dengan serius. Sistem ini tidak terlalu serius.</text>
+  </g>
+</svg>
