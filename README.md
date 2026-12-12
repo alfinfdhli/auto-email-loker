@@ -1,21 +1,57 @@
 Auto E-Mail Loker · Phase 3
-Aplikasi Google Apps Script untuk mengubah informasi lowongan menjadi draf email, membuat surat lamaran PDF, dan mengelola antrean lamaran di Google Sheets. Setiap pengguna menjalankan salinan pribadi dengan akun Google miliknya.
-Cara kerja
-1. Tempel teks, unggah screenshot, atau tempel URL posting Instagram publik. Untuk LinkedIn, sertakan teks atau screenshot.
-2. Gemini membaca sumber dan menyusun draf berdasarkan profil yang dikonfigurasi. Periksa perusahaan, posisi, penerima, CC, dan berkas.
-3. Saat antrean aktif, draf dijadwalkan masuk Sheet setelah 10 detik. Edit menghentikan hitungan dan memakai kembali hasil analisis. Batalkan membatalkan draf yang masih menunggu. Jika tab tertidur, pemicu per menit dapat menyelesaikan penyimpanan lebih lambat.
-4. Lamaran dengan penerima yang meragukan masuk peninjauan. Aplikasi dapat mencatat email dan tautan karier secara bersamaan. Pengguna membuka dan mengisi formulir sendiri.
-5. Pengiriman lewat Gmail berjalan melalui menu kirim atau pemicu terjadwal yang dipasang pemilik. Baris dengan status kosong masuk antrean pengiriman.
-Instalasi pribadi
-1. Buat spreadsheet privat dengan tab Email Queue. Salin satu baris di bawah ini ke A1. Gunakan tab khusus karena aplikasi membaca dan menulis berdasarkan urutan kolom.
+Ijazah sudah ada, UPA sudah lulus. Sekarang mari meyakinkan dunia bahwa kita layak digaji.
+
+Pernah simpan loker di Instagram sambil bilang, “Nanti malam gue lamar”? Begitu ingat lagi, perusahaannya sudah mengucapkan selamat datang kepada karyawan baru.
+
+Auto E-Mail Loker mengubah tautan Instagram, screenshot, atau teks lowongan menjadi draf email dan surat lamaran PDF. Google Sheets mencatat lamaran yang siap dikirim, yang sudah terkirim, dan yang masih menunggu formulir.
+
+Simulasi pelayanan · Pasang aplikasi · Script Properties · Pengujian lokal
+Simulasi pelayanan
+Perkara hari ini — Kamu menemukan poster berikut di slide ketiga. Caption-nya cuma berbunyi “Info selengkapnya cek poster ya, Kak 🙏”.
+PT Maju Mundur Terjadwal sedang mencari Legal Officer.
+Apply at https://karier.example.test/career or send your CV to rekrutmen@example.test.
+Inquiries only — info@example.test
+
+Tempel link Instagram. Kalau slide tersebut tersedia dan tulisannya terbaca, beginilah contoh hasil pemeriksaan Arsiper, satu-satunya pegawai kementerian yang berbentuk map.
+Hasil pemeriksaan	Keputusan Arsiper
+rekrutmen@example.test	Masuk kolom Penerima karena ada instruksi mengirim CV.
+info@example.test	Khusus pertanyaan. HRD di alamat ini bisa makan siang dengan tenang.
+Buka halaman karier	Opsional. Kata or di poster berarti kamu boleh memilih jalur email.
+SAH MASUK BERKAS	Sheet sudah mengonfirmasi penyimpanan. Status email berubah menjadi TERKIRIM setelah Gmail berhasil mengirimnya.
+
+
+Saat antrean aktif, kamu punya 10 detik untuk memilih Edit atau Batalkan. Kalau dibiarkan, aplikasi menyimpan draf ke Sheet. Kamu bisa lanjut scroll. Kalau tab tertidur, pemicu Apps Script yang berjalan setiap menit bisa menyelesaikan penyimpanan sedikit lebih lambat.
+[!IMPORTANT]
+Hitung mundur 10 detik berlaku untuk penyimpanan. Gmail mengirim lewat menu Kirim semua email siap atau pemicu harian yang kamu pasang. Periksa baris berstatus kosong di kolom F sebelum mengirim. Baris itu masuk antrean aktif.
+
+Loket pengaduan masyarakat
+<details>
+<summary><strong>“Lho, kok yang kebaca cuma slide pertama?”</strong></summary>Dengan APIFY_TOKEN, aplikasi meminta caption dan media posting Instagram publik melalui Apify. Aplikasi memproses hingga empat gambar. Kadang penyedia hanya mengembalikan sampul carousel. Buka Bahan yang dipakai untuk draf untuk memeriksa gambar yang masuk. Kalau alamat rekrutmen ada di slide yang terlewat, unggah screenshot slide itu.
+
+Untuk LinkedIn, sertakan deskripsi atau screenshot bersama tautannya.
+</details><details>
+<summary><strong>“Sudah kirim CV, kok masih disuruh isi formulir?”</strong></summary>
+Kalau perusahaan meminta email dan formulir, keduanya dilacak terpisah. Buka Perlu isi formulir untuk melihat daftar yang masih menunggu. Pilih Buka formulir, isi di situs tujuan, lalu klik Tandai sudah diisi. Kalau link hanya ada di bio, gunakan Tambah link.
+
+Kalau alamat penerima belum jelas, periksa draf berstatus PERLU_VERIFIKASI_EMAIL. Kalau ada kode QR, cek tujuan QR di poster.
+</details><details>
+<summary><strong>“Bisa bikin surat bahasa Inggris? Pengalaman tiga tahun sekalian?”</strong></summary>
+Surat bisa dibuat dalam bahasa Indonesia atau Inggris dari templat Google Docs. Gemini menerima ringkasan profil dan diminta membedakan pengalaman langsung, keterampilan yang relevan, pengetahuan dasar, dan syarat yang belum terpenuhi.
+
+Untuk tambahan pengalaman tiga tahun, estimasi layanan kementerian saat ini masih tiga tahun.
+</details>Pasang aplikasi
+Setiap pengguna menjalankan salinan pribadi dengan akun Google miliknya. Siapkan Google Sheets, Google Drive, dan kunci Gemini. Tambahkan token Apify bila ingin membaca posting Instagram lewat Apify.
+1. Buat spreadsheet privat dengan tab Email Queue. Salin baris berikut ke A1 dan pastikan judul kolom tersebar dari A sampai P. Gunakan tab khusus karena aplikasi membaca dan menulis berdasarkan urutan kolom.
    Perusahaan	Penerima	Posisi	Subjek	Pesan	Status	Ijazah	Transkrip	PKPA/UPA	CV	ID Lampiran Tambahan	Kategori	CC	Link GForm	Mode GForm & Catatan AI	ID Surat Lamaran PDF
    Aplikasi menambahkan kolom ID untuk melacak draf. Tab lama bernama RAW-lOKER EMAIL juga didukung.
 2. Buka Extensions → Apps Script, gunakan runtime V8, lalu salin Code.Gs dan Phase3.Gs ke file skrip bernama Code dan Phase3. Buat file HTML Index dari Index.html. File EmailTemplate.html disediakan untuk kompatibilitas dengan versi lama. Pengiriman saat ini membentuk isi HTML di backend.
-3. Di Project Settings → Script Properties, masukkan properti yang diperlukan satu per satu. Nama properti tersedia di templat kosong. Simpan nilai asli di proyek privat. Batasi akses editor karena editor bisa membaca properti skrip.
+3. Di Project Settings → Script Properties, masukkan properti yang diperlukan satu per satu. Nama properti tersedia di [templat kosong](script-properties.example.json). Simpan nilai asli di proyek privat. Batasi akses editor karena editor bisa membaca properti skrip.
 4. Pilih Deploy → New deployment → Web app. Jalankan sebagai pemilik dan batasi akses ke Only myself / Hanya saya. Aplikasi mempunyai akses ke Gmail, Sheets dan Drive milik pemilik.
 5. Uji dengan data fiktif di Sheet terpisah dan tanpa pemicu pengiriman. Pilih Tidak Perlu untuk PDF bila templat belum siap. Gunakan alamat berdomain example.test untuk simulasi. Periksa hasil dan kosongkan data uji sebelum mengaktifkan pengiriman nyata.
 Script Properties
-Nama	Nilai yang diperlukan
+Untuk uji pertama, isi CANDIDATE_NAME, CANDIDATE_SUMMARY, GEMINI_KEYS, dan SPREADSHEET_ID. Pilih Tidak Perlu pada bahasa surat dan hilangkan centang lampiran yang belum tersedia. Biarkan antrean aktif untuk menguji penyimpanan di Sheet uji.
+<details>
+<summary><strong>Daftar properti lengkap</strong></summary>Nama	Nilai yang diperlukan
 CANDIDATE_NAME	Nama untuk profil, tanda tangan email, dan nama file PDF. Wajib.
 CANDIDATE_SUMMARY	Ringkasan faktual pendidikan, pengalaman, keterampilan dan batas kompetensi. Wajib. Contoh fiktif — “Lulusan administrasi. Pernah mengarsipkan dokumen dan menyusun laporan bulanan saat magang.”
 GEMINI_KEYS	Satu hingga tiga kunci Gemini, dipisahkan koma. Wajib untuk analisis.
@@ -32,8 +68,9 @@ INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_ACCOUNT_ID, INSTAGRAM_API_VERSION	Opsional unt
 COVER_LETTER_RETENTION_MODE	Kosongkan untuk menonaktifkan pembersihan. Nilai TRASH mengizinkan pemindahan surat lama ke sampah.
 
 
-Surat dan jadwal
-Di templat Google Docs, atur kop dan tanda tangan sendiri. Gunakan penanda berikut sesuai tata letak surat. Tulis setiap penanda dalam satu gaya teks.
+</details>Surat dan jadwal
+<details>
+<summary><strong>Penanda templat surat di Google Docs</strong></summary>Di templat Google Docs, atur kop dan tanda tangan sendiri. Gunakan penanda berikut sesuai tata letak surat. Tulis setiap penanda dalam satu gaya teks.
 {{STATUS_PENEMPATAN}}
 {{TANGGAL}}
 {{PENERIMA}}
@@ -47,13 +84,17 @@ Di templat Google Docs, atur kop dan tanda tangan sendiri. Gunakan penanda berik
 {{PARAGRAF_4}}
 {{PARAGRAF_5}}
 {{SALAM_PENUTUP}}
-- Pengiriman — Untuk jadwal 10–11 WIB, pilih zona waktu Asia/Jakarta lalu buat pemicu harian untuk kirimEmailOtomatis pada rentang tersebut. Periksa semua baris siap kirim sebelum memasang pemicu.
+</details>- Pengiriman — Untuk jadwal 10–11 WIB, pilih zona waktu Asia/Jakarta lalu buat pemicu harian untuk kirimEmailOtomatis pada rentang tersebut. Periksa semua baris siap kirim sebelum memasang pemicu.
 - Retensi — Gunakan folder khusus surat. Jalankan previewRetensiSuratLamaran_ dan periksa log. Jika hasilnya sesuai, atur mode TRASH dan jalankan pasangTriggerRetensiSuratLamaran_. Pemicu memeriksa surat yang berumur lebih dari tiga bulan serta melindungi file yang masih dirujuk antrean aktif.
-Privasi dan batasan
-Gemini menerima nama, ringkasan kandidat, teks dan gambar lowongan. Kontak tanda tangan ditambahkan setelah analisis. Hindari memasukkan data rahasia ke ringkasan. Apify menerima URL Instagram saat integrasi aktif. Ketersediaan caption dan gambar bergantung pada akses posting. Aplikasi memproses hingga empat gambar dan sebagian carousel hanya menyediakan sampul.
+Ke mana data saya pergi?
+Gemini menerima nama, ringkasan kandidat, teks dan gambar lowongan. Kontak tanda tangan ditambahkan setelah analisis. Hindari memasukkan data rahasia ke ringkasan. Apify menerima URL Instagram saat integrasi aktif. Ketersediaan caption dan gambar bergantung pada akses posting. Biaya Apify mengikuti tarif actor dan penggunaan akun.
 
 Draf otomatis memakai cache, file sementara di Drive dan pemicu Apps Script. Sheet menyimpan isi lamaran dan referensi lampiran. Gunakan folder privat dan tinjau hasil OCR sebelum mengaktifkan pemicu pengiriman.
 Pengujian lokal
 Dengan Node.js 20 atau lebih baru, jalankan perintah berikut dari direktori proyek.
 node tests/phase-2c.test.cjs
 Rangkaian tes mencakup Phase 2C dan Phase 3. Layanan Google, Gemini, dan Apify disimulasikan sehingga pengujian lokal tidak memerlukan kredensial atau mengirim email.
+Alfin Fadhli, S.H.
+Pengembang merangkap pemohon layanan · Kementerian Pengangguran, Republik Alfin
+
+Bila suatu hari repo ini sepi pembaruan, semoga karena menterinya sudah bekerja.
