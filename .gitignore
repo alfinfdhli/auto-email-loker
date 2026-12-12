@@ -1,4 +1,3 @@
-
 # Local environment and secrets
 .env
 .env.*
@@ -16,3 +15,31 @@ secrets.*
 *.log
 *.bak
 *~
+
+# Private Apps Script settings and local credentials
+.clasp.json
+.clasprc.json
+credentials*.json
+service-account*.json
+[Ii]si[Ss]cript[Pp]roperties.*
+*.local.*
+script-properties.*
+!script-properties.example.json
+private/
+
+# Candidate documents, exports, recordings and screenshots
+*.[pP][dD][fF]
+*.doc
+*.docx
+*.csv
+*.xls
+*.xlsx
+*.zip
+*.mp3
+*.mp4
+*.[pP][nN][gG]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.webp
+node_modules/
+
